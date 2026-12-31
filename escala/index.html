@@ -79,9 +79,6 @@ main{padding-block:20px 48px}
 .t{position:relative;height:46px}
 .t i{position:absolute;top:8px;bottom:8px;border-radius:5px;font:600 15px/30px "Barlow Semi Condensed",Barlow,sans-serif;text-align:center;white-space:nowrap;overflow:hidden}
 .now{position:absolute;top:0;bottom:0;width:2px;background:var(--now)}
-.h{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;height:124px;padding-top:8px;text-align:center;font-size:14px;color:var(--soft)}
-.h b{display:block;color:var(--ink);font-size:17px;font-weight:700;line-height:1.3}
-.h i{display:block;background:var(--work);border-radius:4px 4px 0 0;margin-bottom:2px}
 .nota{color:var(--soft);font-size:15px;margin-top:14px}
 </style>
 <main class="w">
@@ -89,8 +86,6 @@ main{padding-block:20px 48px}
   <div class="head"><h2 id="dia-t"></h2><button class="b" id="cp-dia" type="button">Copiar</button></div>
   <div class="fora" id="fora"></div>
   <div id="linhas"></div>
-  <h3 class="s">Pessoas na loja por hora</h3>
-  <div class="h c" id="horas"></div>
 </section>
 
 <style>
@@ -201,9 +196,7 @@ const drawDia=()=>{const d=S.d,X=x=>(x-7)/11*100,n=now.getHours()+now.getMinutes
   $('fora').innerHTML=(off.length?`<b class="f">Folga</b><span>${lista(off)}</span>`:'')+(vac.length?`<b class="v">Férias</b><span>${lista(vac)}</span>`:'');
   const nw=d===today&&n>=7&&n<=18?`<span class="now" style="left:${X(n)}%"></span>`:'';
   $('linhas').innerHTML=G.map(([g,nome])=>{const all=P.filter(p=>p.g===g),l=all.filter(p=>H[at(p,d)]);
-    return `<h3 class="s">${nome}<span>${l.length} de ${all.length} na loja</span></h3>`+l.map(p=>`<div class="r"><button type="button" data-p="${p.id}">${p.n}</button><div class="t" aria-label="${txt(at(p,d))}">${H[at(p,d)].map(([a,b])=>`<i class="k" style="left:${X(a)}%;width:${X(b)-X(a)}%">${a}h–${b}h</i>`).join('')}${nw}</div></div>`).join('')}).join('');
-  const c=Array.from({length:11},(_,i)=>P.filter(p=>(H[at(p,d)]||[]).some(([a,b])=>i+7>=a&&i+7<b)).length),mx=Math.max(...c);
-  $('horas').innerHTML=c.map((x,i)=>`<div><b>${x}</b><i style="height:${x/mx*66}px"></i>${i+7}h</div>`).join('')};
+    return `<h3 class="s">${nome}<span>${l.length} de ${all.length} na loja</span></h3>`+l.map(p=>`<div class="r"><button type="button" data-p="${p.id}">${p.n}</button><div class="t" aria-label="${txt(at(p,d))}">${H[at(p,d)].map(([a,b])=>`<i class="k" style="left:${X(a)}%;width:${X(b)-X(a)}%">${a}h–${b}h</i>`).join('')}${nw}</div></div>`).join('')}).join('');};
 
 const grade=days=>`<table><thead><tr><th class="name"></th>${days.map(d=>`<th class="${td(d)}"><button type="button" data-d="${d}" aria-label="${W[wd(d)]}, ${d} de janeiro">${w3[wd(d)]}<br>${d}</button></th>`).join('')}</tr></thead><tbody>${G.map(([g,n])=>`<tr class="sec"><th class="name">${n}</th><td colspan="${days.length}"></td></tr>`+P.filter(p=>p.g===g).map(p=>`<tr><th class="name"><button type="button" data-p="${p.id}">${p.n}</button></th>${days.map(d=>`<td class="${cl(at(p,d))}">${cel(at(p,d))}</td>`).join('')}</tr>`).join('')).join('')}</tbody><tfoot><tr><th class="name">De folga</th>${days.map(d=>`<td>${P.filter(p=>at(p,d)==='F').length}</td>`).join('')}</tr></tfoot></table>`;
 
