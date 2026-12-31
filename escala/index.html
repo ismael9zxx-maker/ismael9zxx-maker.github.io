@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escala de janeiro</title>
+<meta name="description" content="Escala da equipe em janeiro: horários, folgas e férias por dia, semana e pessoa.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Escala de janeiro">
+<meta property="og:description" content="Horários, folgas e férias da equipe por dia, semana e pessoa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b3645;--soft:#5f6b7a;--line:#e6eaee;--tint:#f4f6f8;
+--top:#eaf1f7;--sel:#4a7299;--work:#d3e2f0;--wt:#24435f;--off:#fbdfc8;--ot:#74401a;--vac:#fbf1c0;--vt:#5f5010;--now:#c9666b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,select,table,.c{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+.w{max-width:1000px;margin:auto;padding-inline:16px}
+button,select{font-size:16px;font-weight:600;min-height:44px;border-radius:7px;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--top);padding-block:18px 14px}
+h1{font-size:32px;line-height:1.05;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#d9e5ef;padding:4px;border-radius:10px;margin-top:14px}
+nav button{border:0;background:none;color:var(--wt);padding:0;font-size:17px}
+nav [aria-current=true]{background:#fff;color:var(--ink)}
+#sem{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;margin-top:10px;font-size:18px;font-weight:600}
+#sem button{border:0;background:none;color:var(--sel);font-size:28px;line-height:1;padding:0}
+#sem button:disabled{opacity:.3;cursor:default}
+#dias{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:4px}
+#dias button{height:62px;border:0;background:#fff;color:var(--ink);padding:0;font-size:24px;line-height:1.05}
+#dias small{display:block;font:500 14px/1.25 Barlow,sans-serif}
+#dias [aria-pressed=true]{background:var(--sel);color:#fff}
+#dias .today{box-shadow:inset 0 0 0 2px var(--now)}
+@media(min-width:760px){.top{display:grid;grid-template-columns:1fr 420px;align-items:center}nav{margin:0}h1{font-size:42px}}
+</style>
+<header>
+  <div class="w">
+    <div class="top">
+      <h1>Escala de janeiro</h1>
+      <nav aria-label="Modo de ver a escala">
+        <button id="nav-dia" type="button">Dia</button>
+        <button id="nav-semana" type="button">Semana</button>
+        <button id="nav-pessoa" type="button">Pessoa</button>
+      </nav>
+    </div>
+    <div id="sem">
+      <button id="ant" type="button" aria-label="Semana anterior">‹</button>
+      <span id="sem-t" class="c"></span>
+      <button id="prox" type="button" aria-label="Próxima semana">›</button>
+    </div>
+    <div id="dias" role="group" aria-label="Escolher o dia"></div>
+  </div>
+</header>
+
+<style>
+main{padding-block:20px 48px}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.head h2{font-size:clamp(25px,5vw,34px);line-height:1.1;font-weight:700}
+.b{flex:none;border:1.5px solid var(--line);background:var(--bg);padding:0 16px}
+.b:hover{border-color:var(--ink)}
+.fora{display:grid;grid-template-columns:82px minmax(0,1fr);border-radius:10px;overflow:hidden;background:var(--tint)}
+.fora>*{padding:11px 14px;font-size:17px;line-height:1.35}
+.fora>:nth-child(n+3){border-top:3px solid var(--bg)}
+.fora b{font-weight:700;text-align:center;padding-inline:6px}
+.f{background:var(--off);color:var(--ot)}.v{background:var(--vac);color:var(--vt)}.k{background:var(--work);color:var(--wt)}
+.s{display:flex;justify-content:space-between;align-items:baseline;background:var(--tint);border-radius:7px;padding:7px 12px;margin:22px 0 2px;font-size:18px;font-weight:700}
+.s span{font:500 15px Barlow,sans-serif;color:var(--soft)}
+.r{display:grid;grid-template-columns:clamp(108px,22vw,200px) minmax(0,1fr);gap:8px;align-items:center;padding-inline-start:12px}
+.r+.r{border-top:1px solid var(--line)}
+.r button{border:0;background:none;padding:0;text-align:start;font-size:17px;line-height:1.15;min-height:46px}
+.r button:hover,.name button:hover{text-decoration:underline}
+.t{position:relative;height:46px}
+.t i{position:absolute;top:8px;bottom:8px;border-radius:5px;font:600 15px/30px "Barlow Semi Condensed",Barlow,sans-serif;text-align:center;white-space:nowrap;overflow:hidden}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--now)}
+.h{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;height:124px;padding-top:8px;text-align:center;font-size:14px;color:var(--soft)}
+.h b{display:block;color:var(--ink);font-size:17px;font-weight:700;line-height:1.3}
+.h i{display:block;background:var(--work);border-radius:4px 4px 0 0;margin-bottom:2px}
+.nota{color:var(--soft);font-size:15px;margin-top:14px}
+</style>
+<main class="w">
+<section id="v-dia">
+  <div class="head"><h2 id="dia-t"></h2><button class="b" id="cp-dia" type="button">Copiar</button></div>
+  <div class="fora" id="fora"></div>
+  <div id="linhas"></div>
+  <h3 class="s">Pessoas na loja por hora</h3>
+  <div class="h c" id="horas"></div>
+</section>
+
+<style>
+table{border-collapse:separate;border-spacing:0;font-weight:600;font-size:14px;line-height:1.2}
+td,th{border-bottom:1px solid var(--line);text-align:center;height:46px;padding:2px;white-space:nowrap}
+.name{text-align:start;background:var(--bg)}
+.name button{border:0;background:none;padding:0;width:100%;min-height:44px;text-align:start;font-size:16px;line-height:1.1;white-space:normal}
+thead th{background:var(--bg);border-bottom:2px solid var(--line)}
+thead button{border:0;background:none;padding:0;width:100%;font-size:15px;line-height:1.15}
+thead .today{background:var(--sel);color:#fff;border-radius:7px 7px 0 0}
+td.p{background:var(--tint)}
+td.f,td.v{border-radius:6px;border:2px solid var(--bg);background-clip:padding-box}
+.sec th,.sec td{height:auto;padding:16px 0 4px;border-bottom:2px solid var(--line);font-size:17px;font-weight:700;background:var(--bg)}
+tfoot td{font-size:18px;font-weight:700;border:0}tfoot .name{font-size:14px;border:0}
+#g-semana table{width:100%;table-layout:fixed}
+#g-semana .name{width:clamp(88px,24vw,190px)}
+@media(max-width:480px){#g-semana .v{font-size:13px;padding:0}}
+</style>
+<section id="v-semana" hidden>
+  <div id="g-semana"></div>
+  <p class="nota">Fundo cinza: intervalo das 13h às 15h. Toque em um nome para ver só a escala da pessoa.</p>
+</section>
+
+<style>
+#quem{flex:1;max-width:420px;border:1.5px solid var(--line);background-color:var(--bg);padding:0 40px 0 14px;font-size:22px;font-weight:700;min-height:52px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:7px 7px;background-position:right 20px center,right 13px center;background-repeat:no-repeat}
+#quem option,#quem optgroup{background:var(--bg);color:var(--ink);font-size:16px}
+#folgas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#folgas button{border:0;padding:9px 4px 10px;font-size:26px;font-weight:700;line-height:1.05}
+#folgas small{display:block;font:600 14px/1.3 Barlow,sans-serif}
+#folgas .old{opacity:.45}
+#folgas p{grid-column:1/-1;padding:13px 16px;border-radius:7px;font-size:20px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:8px}
+.cal>b{font-size:15px;font-weight:600;color:var(--soft);text-align:center}
+.cal button{border:0;background:var(--tint);padding:7px 4px 8px;min-height:84px;display:grid;align-content:space-between;justify-items:center;text-align:center;font-size:clamp(15px,2.2vw,18px);line-height:1.2;white-space:nowrap}
+.cal .f{background:var(--off)}.cal .v{background:var(--vac)}
+.cal strong{font-size:20px;font-weight:700}
+.cal .today{box-shadow:inset 0 0 0 3px var(--now)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600;width:max-content;max-width:calc(100vw - 32px)}
+</style>
+<section id="v-pessoa" hidden>
+  <div class="head"><select id="quem" aria-label="Funcionário"></select><button class="b" id="cp-pessoa" type="button">Copiar</button></div>
+  <h3 class="s" style="margin-top:0"><span id="fs-t" style="font:inherit;color:inherit"></span><span id="func"></span></h3>
+  <div id="folgas" class="c" style="margin-top:8px"></div>
+  <h3 class="s">Horários do mês</h3>
+  <div class="cal c" id="cal"></div>
+</section>
+<p class="nota">A loja não abre aos domingos. Os dias 1 e 2 não estão na planilha.</p>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+// Cada letra é um dia, de 3 a 31 de janeiro de 2027.
+// D domingo fechado, F folga, V férias; as demais estão em H.
+const H={a:[[7,11],[13,18]],b:[[7,13],[15,18]],c:[[8,13],[15,18]],e:[[7,11],[13,17]],m:[[7,13]],t:[[12,18]]};
+const P=[
+['Josney','Gerente','g','DcccbbFDcccbbFDcccbbFDcccbbFD'],
+['Luiz Fernando','Subgerente','g','DaaFaatDaaaaFmDaaaFatDaaaaFmD'],
+['Betinho','Subgerente','g','DbbabFmDbbbFbtDbbbbFmDbbbFbtD'],
+['Meristan','Vendedor veterano','v','DaaaFamDaaFaamDaFaaatDFaaaamD'],
+['Janara','Vendedor veterano','v','DbbFbbmDbFbbbtDbbFbbmDbFbbbmD'],
+['Jhonatan','Vendedor veterano','v','DFaaaatDaaaaFmDaaaaFmDaaFaatD'],
+['Marquinhos','Vendedor veterano','v','DVVVVVVDVVVVVVDVVVVVVDVVVVVVD'],
+['Breno','Vendedor','v','DbFbbbmDFbbbbmDbbbFbtDbbbFbmD'],
+['Carlos','Vendedor','v','DaaFaatDaFaaamDFaaaamDaaaaFtD'],
+['Tulio','Vendedor','v','DbbbFbmDbbFbbtDbFbbbmDFbbbbmD'],
+['Dalton','Apoio','a','DaaaaFtDaaaFamDaaFaamDaFaaamD'],
+['Domicio','Apoio','a','DFbbbbmDbbbbFmDbbbFbmDbbFbbmD'],
+['Vinícius','Apoio','a','DaFaaamDFaaaamDaaaaFtDaaaFamD'],
+['Bruno','Apoio','a','DeaaeeFDeaaeeFDeaaeeFDeaaeeFD'],
+['Renan','Repositor','r','DbbbbFmDbFbbbtDFbbbbmDbbbbFtD'],
+['De','Repositor','r','DaFaaamDFaaaatDaaaFamDaaFaatD'],
+['Bruno Valter','Repositor','r','DbbbFbtDbbFbbmDbFbbbtDFbbbbmD']
+].map(([n,f,g,s])=>({n,f,g,s,id:n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-')}));
+const G=[['g','Gestão'],['v','Vendedores'],['a','Apoio'],['r','Reposição']];
+const W=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],w3=W.map(x=>x.slice(0,3));
+const $=i=>document.getElementById(i);
+const wd=d=>(d-3)%7,at=(p,d)=>p.s[d-3];
+const OPEN=Array.from({length:28},(_,i)=>i+3).filter(wd);
+const wk=d=>Math.floor((d-4)/7),week=i=>[0,1,2,3,4,5].map(x=>4+i*7+x);
+const open=d=>d<4?4:d>30?30:wd(d)?d:d+1;
+const now=new Date(),today=now<new Date(2027,0,1)?0:now<new Date(2027,1,1)?now.getDate():99;
+const td=d=>d===today?'today':'';
+const dd=d=>String(d).padStart(2,'0'),hh=x=>dd(x)+'h';
+const txt=c=>c==='F'?'Folga':c==='V'?'Férias':H[c].map(([a,b])=>`${hh(a)} às ${hh(b)}`).join(' e ');
+const cel=c=>c==='F'?'Folga':c==='V'?'Férias':H[c].map(([a,b])=>`${a}–${b}`).join('<br>');
+const cl=c=>({F:'f',V:'v',b:'p',c:'p'})[c]||'';
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+
+let mem={};try{mem=JSON.parse(localStorage.getItem('escala-jan-2027'))||{}}catch{}
+if(mem.p==='venicius')mem.p='vinicius';
+const V=['dia','semana','pessoa'];
+if(mem.v==='mes')mem.v='semana';
+const S={v:V.includes(mem.v)?mem.v:'dia',d:open(today),p:P.some(p=>p.id===mem.p)?mem.p:P[0].id};
+const read=()=>{const h=location.hash.slice(1);let m;
+  if(m=h.match(/^dia-(\d+)$/)){S.v='dia';S.d=open(+m[1])}
+  else if(m=h.match(/^semana-([1-4])$/)){S.v='semana';if(wk(S.d)!==m[1]-1)S.d=week(m[1]-1)[0]}
+  else if(m=h.match(/^pessoa-(.+)$/)){const i=m[1]==='venicius'?'vinicius':m[1];if(P.some(p=>p.id===i)){S.v='pessoa';S.p=i}}
+  else if(h==='mes')S.v='semana'};
+const go=o=>{Object.assign(S,o);try{localStorage.setItem('escala-jan-2027',JSON.stringify({v:S.v,p:S.p}))}catch{}
+  draw();const h='#'+({dia:'dia-'+dd(S.d),semana:'semana-'+(wk(S.d)+1),pessoa:'pessoa-'+S.p})[S.v];if(location.hash!==h)location.hash=h};
+
+$('quem').innerHTML=G.map(([g,n])=>`<optgroup label="${n}">${P.filter(p=>p.g===g).map(p=>`<option value="${p.id}">${p.n}</option>`).join('')}</optgroup>`).join('');
+
+const drawDia=()=>{const d=S.d,X=x=>(x-7)/11*100,n=now.getHours()+now.getMinutes()/60;
+  $('dia-t').textContent=`${d===today?'Hoje, '+W[wd(d)].toLowerCase():W[wd(d)]}, ${d} de janeiro`;
+  const q=k=>P.filter(p=>at(p,d)===k).map(p=>p.n),off=q('F'),vac=q('V');
+  $('fora').innerHTML=(off.length?`<b class="f">Folga</b><span>${lista(off)}</span>`:'')+(vac.length?`<b class="v">Férias</b><span>${lista(vac)}</span>`:'');
+  const nw=d===today&&n>=7&&n<=18?`<span class="now" style="left:${X(n)}%"></span>`:'';
+  $('linhas').innerHTML=G.map(([g,nome])=>{const all=P.filter(p=>p.g===g),l=all.filter(p=>H[at(p,d)]);
+    return `<h3 class="s">${nome}<span>${l.length} de ${all.length} na loja</span></h3>`+l.map(p=>`<div class="r"><button type="button" data-p="${p.id}">${p.n}</button><div class="t" aria-label="${txt(at(p,d))}">${H[at(p,d)].map(([a,b])=>`<i class="k" style="left:${X(a)}%;width:${X(b)-X(a)}%">${a}h–${b}h</i>`).join('')}${nw}</div></div>`).join('')}).join('');
+  const c=Array.from({length:11},(_,i)=>P.filter(p=>(H[at(p,d)]||[]).some(([a,b])=>i+7>=a&&i+7<b)).length),mx=Math.max(...c);
+  $('horas').innerHTML=c.map((x,i)=>`<div><b>${x}</b><i style="height:${x/mx*66}px"></i>${i+7}h</div>`).join('')};
+
+const grade=days=>`<table><thead><tr><th class="name"></th>${days.map(d=>`<th class="${td(d)}"><button type="button" data-d="${d}" aria-label="${W[wd(d)]}, ${d} de janeiro">${w3[wd(d)]}<br>${d}</button></th>`).join('')}</tr></thead><tbody>${G.map(([g,n])=>`<tr class="sec"><th class="name">${n}</th><td colspan="${days.length}"></td></tr>`+P.filter(p=>p.g===g).map(p=>`<tr><th class="name"><button type="button" data-p="${p.id}">${p.n}</button></th>${days.map(d=>`<td class="${cl(at(p,d))}">${cel(at(p,d))}</td>`).join('')}</tr>`).join('')).join('')}</tbody><tfoot><tr><th class="name">De folga</th>${days.map(d=>`<td>${P.filter(p=>at(p,d)==='F').length}</td>`).join('')}</tr></tfoot></table>`;
+
+const drawPessoa=()=>{const p=P.find(p=>p.id===S.p);$('quem').value=p.id;$('func').textContent=p.f;
+  const fs=OPEN.filter(d=>at(p,d)==='F'),nx=fs.find(d=>d>=today);
+  $('fs-t').textContent=fs.length?`${fs.length} folgas no mês`:'Férias no mês';
+  $('folgas').innerHTML=fs.length?fs.map(d=>`<button type="button" data-d="${d}" class="f ${d<today?'old':''}"><small>${w3[wd(d)]}</small>${d}<small>${d===today?'hoje':d===nx?'próxima':'&nbsp;'}</small></button>`).join(''):'<p class="v">De 4 a 30 de janeiro</p>';
+  $('cal').innerHTML=w3.slice(1).map(x=>`<b>${x}</b>`).join('')+OPEN.map(d=>{const c=at(p,d);return `<button type="button" data-d="${d}" class="${c==='F'?'f':c==='V'?'v':''} ${td(d)}" aria-label="${W[wd(d)]}, ${d}: ${txt(c)}"><strong>${d}</strong><span>${cel(c)}</span></button>`}).join('')};
+
+const draw=()=>{const i=wk(S.d),w=week(i),nav=S.v==='dia'||S.v==='semana';
+  for(const v of V){$('v-'+v).hidden=S.v!==v;$('nav-'+v).setAttribute('aria-current',S.v===v)}
+  $('sem').hidden=!nav;$('dias').hidden=S.v!=='dia';
+  $('sem-t').textContent=`Semana de ${w[0]} a ${w[5]}`;$('ant').disabled=!i;$('prox').disabled=i===3;
+  $('dias').innerHTML=w.map(d=>`<button type="button" data-d="${d}" class="${td(d)}" aria-pressed="${d===S.d}" aria-label="${W[wd(d)]}, ${d} de janeiro"><small>${w3[wd(d)]}</small>${d}</button>`).join('');
+  if(S.v==='dia')drawDia();
+  else if(S.v==='semana')$('g-semana').innerHTML=grade(w);
+  else drawPessoa()};
+
+let tm;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2200)};
+const copy=t=>{const no=()=>toast('Não deu para copiar neste aparelho');try{navigator.clipboard.writeText(t).then(()=>toast('Copiado, é só colar no WhatsApp'),no)}catch{no()}};
+
+for(const v of V)$('nav-'+v).onclick=()=>go({v});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d){go({v:'dia',d:+b.dataset.d});scrollTo(0,0)}
+  else if(b.dataset.p){go({v:'pessoa',p:b.dataset.p});scrollTo(0,0)}});
+$('ant').onclick=()=>go({d:Math.max(4,S.d-7)});
+$('prox').onclick=()=>go({d:Math.min(30,S.d+7)});
+$('quem').onchange=e=>go({p:e.target.value});
+document.addEventListener('keydown',e=>{if(S.v!=='dia'||e.target.matches('select'))return;const i=OPEN.indexOf(S.d)+({ArrowLeft:-1,ArrowRight:1}[e.key]||0);if(OPEN[i]&&OPEN[i]!==S.d)go({d:OPEN[i]})});
+$('cp-dia').onclick=()=>copy(`*Escala de ${W[wd(S.d)].toLowerCase()}, ${dd(S.d)}/01*`+G.map(([g,n])=>`\n\n*${n}*\n`+P.filter(p=>p.g===g).map(p=>`${p.n}: ${txt(at(p,S.d))}`).join('\n')).join(''));
+$('cp-pessoa').onclick=()=>{const p=P.find(p=>p.id===S.p);copy(`*Escala de ${p.n}, janeiro*`+[0,1,2,3].map(i=>'\n\n'+week(i).map(d=>`${w3[wd(d)]} ${dd(d)}/01: ${txt(at(p,d))}`).join('\n')).join(''))};
+addEventListener('hashchange',()=>{const a=JSON.stringify(S);read();if(a!==JSON.stringify(S))draw()});
+read();draw();
+}
+</script>
+</body>
+</html>
